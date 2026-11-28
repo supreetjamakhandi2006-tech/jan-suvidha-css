@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+
+/*
+ * One spacing unit equals one pixel of the 1026px reference frame, expressed
+ * as a share of the page container's width. Every spacing utility (w-93,
+ * top-544, leading-61 ...) is therefore a reference-pixel value that scales
+ * proportionally with the viewport.
+ */
+@theme {
+  --spacing: calc(100cqw / 1026);
+  --font-serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility fs-* {
+  font-size: calc(var(--spacing) * --value(number));
+}
+
+@utility radius-* {
+  border-radius: calc(var(--spacing) * --value(number));
+}
+
+@utility radius-t-* {
+  border-top-left-radius: calc(var(--spacing) * --value(number));
+  border-top-right-radius: calc(var(--spacing) * --value(number));
+}
+
+html {
+  background: #fff;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
